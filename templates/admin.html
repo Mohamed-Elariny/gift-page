@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Studio - Admin</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #170d24;
+            color: white;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            color: #ffb6d2;
+            font-size: 32px;
+        }
+
+        .section {
+            background: #291a37;
+            border: 1px solid #523750;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .section h2 {
+            color: #ffb6d2;
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 17px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 8px;
+            color: #f0dce9;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            background: #1b1128;
+            border: 1px solid #624664;
+            border-radius: 10px;
+            color: white;
+        }
+
+        input[type="file"] {
+            font-size: 13px;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .upload {
+            padding: 15px;
+            background: #21152e;
+            border: 1px dashed #bd82a7;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: #f2a8c7;
+            border: none;
+            border-radius: 12px;
+            color: #29152c;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .note {
+            color: #cbb8d0;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .submit {
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>♥ Gift Studio</h1>
+            <p>لوحة إدارة الهدايا والعملاء</p>
+        </header>
+
+        <form method="POST" action="/admin" enctype="multipart/form-data">
+
+
+            <!-- بيانات العميل -->
+            <div class="section">
+                <h2>1. بيانات الهدية</h2>
+
+                <div class="grid">
+                    <div>
+                        <label>اسم العميل</label>
+                        <input type="text" name="customer_name" placeholder="اسم العميل">
+                    </div>
+
+                    <div>
+                        <label>اسم المستلم</label>
+                        <input type="text" name="receiver_name" placeholder="اسم المستلم">
+                    </div>
+
+                    <div>
+                        <label>كلمة مرور الهدية</label>
+                        <input type="password" name="gift_password">
+                    </div>
+
+                    <div>
+                        <label>تاريخ بداية الحكاية</label>
+                        <input type="date" name="start_date">
+                    </div>
+                </div>
+
+                <label>الرسالة الرئيسية</label>
+                <textarea name="main_message" placeholder="اكتب الرسالة الرئيسية..."></textarea>
+            </div>
+
+            <!-- الصور -->
+            <div class="section">
+                <h2>2. كراسة الذكريات والصور</h2>
+
+                <label>رفع صور الذكريات</label>
+                <div class="upload">
+                    <input type="file" name="memory_photos" accept="image/*" multiple>
+                    <p class="note">يمكنك اختيار صور متعددة.</p>
+                </div>
+
+                <label>تعليقات الصور</label>
+                <textarea name="photo_comments" placeholder="اكتب تعليق كل صورة بالترتيب..."></textarea>
+            </div>
+
+            <!-- القلوب -->
+            <div class="section">
+                <h2>3. القلوب الستة والميمز</h2>
+
+                <div class="grid">
+                    <div class="upload">
+                        <h3>القلب الأول</h3>
+                        <input type="file" name="heart1" accept="image/*">
+                        <textarea name="heart1_message" placeholder="رسالة أو ميم القلب الأول"></textarea>
+                    </div>
+
+                    <div class="upload">
+                        <h3>القلب الثاني</h3>
+                        <input type="file" name="heart2" accept="image/*">
+                        <textarea name="heart2_message" placeholder="رسالة أو ميم القلب الثاني"></textarea>
+                    </div>
+
+                    <div class="upload">
+                        <h3>القلب الثالث</h3>
+                        <input type="file" name="heart3" accept="image/*">
+                        <textarea name="heart3_message" placeholder="رسالة أو ميم القلب الثالث"></textarea>
+                    </div>
+
+                    <div class="upload">
+                        <h3>القلب الرابع</h3>
+                        <input type="file" name="heart4" accept="image/*">
+                        <textarea name="heart4_message" placeholder="رسالة أو ميم القلب الرابع"></textarea>
+                    </div>
+
+                    <div class="upload">
+                        <h3>القلب الخامس</h3>
+                        <input type="file" name="heart5" accept="image/*">
+                        <textarea name="heart5_message" placeholder="رسالة أو ميم القلب الخامس"></textarea>
+                    </div>
+                    <div class="upload">
+                        <h3>القلب السادس</h3>
+                        <input type="file" name="heart6" accept="image/*">
+                        <textarea name="heart6_message" placeholder="رسالة القلب السادس"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الموسيقى -->
+            <div class="section">
+                <h2>4. الموسيقى والمؤثرات الصوتية</h2>
+
+                <label>موسيقى مشهد القلب</label>
+                <input type="file" name="heart_music" accept="audio/*">
+
+                <label>موسيقى كراسة الذكريات</label>
+                <input type="file" name="memory_music" accept="audio/*">
+
+                <p class="note">استخدم ملفات موسيقية تملك حق استخدامها أو لديك ترخيص بها.</p>
+            </div>
+
+            <!-- الفيديو -->
+            <div class="section">
+                <h2>5. فيديو القصيدة</h2>
+
+                <label>رفع الفيديو</label>
+                <input type="file" name="poem_video" accept="video/*">
+
+                <label>عنوان القصيدة</label>
+                <input type="text" name="poem_title" placeholder="عنوان الفيديو أو القصيدة">
+            </div>
+
+            <!-- التسجيل الصوتي -->
+            <div class="section">
+                <h2>6. التسجيل الصوتي الشخصي</h2>
+
+                <label>رفع التسجيل الصوتي</label>
+                <input type="file" name="voice_recording" accept="audio/*">
+
+                <label>الرسالة الختامية</label>
+                <textarea name="final_message" placeholder="اكتب آخر رسالة في الهدية..."></textarea>
+            </div>
+
+            <!-- النشر -->
+            <div class="section">
+                <h2>7. إعدادات الهدية</h2>
+
+                <label>
+                    <input type="checkbox" name="allow_skip" style="width:auto">
+                    السماح بتخطي الفيديو
+                </label>
+
+                <label>
+                    <input type="checkbox" name="publish" style="width:auto">
+                    تفعيل الهدية بعد مراجعتها
+                </label>
+
+            </div>
+            <div class="submit">
+                <button type="submit">
+                    حفظ بيانات الهدية
+                </button>
+            </div>
+
+
+        </form>
+    </div>
+
+</body>
+
+</html>

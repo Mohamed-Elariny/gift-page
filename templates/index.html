@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Studio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            background:
+                radial-gradient(circle at top, #73345f, transparent 55%),
+                linear-gradient(145deg, #160d24, #39142f, #170d24);
+            overflow: hidden;
+        }
+
+        .card {
+            width: min(90%, 430px);
+            padding: 38px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            color: #ffd5e8;
+            font-size: 23px;
+        }
+
+        p {
+            color: #eadce8;
+            line-height: 1.9;
+        }
+
+        button {
+            margin-top: 18px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #f7b8d6;
+            color: #39142f;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.06);
+            background: white;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            color: #ffc1df;
+            opacity: 0.6;
+            animation: floatUp 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>♥ Gift Studio</h1>
+        <h2>اصنع مفاجأة لا تُنسى</h2>
+
+        <p>
+            كل حكاية لها بداية، وكل ذكرى تستحق أن تُحفظ.
+            اصنع هديتك التفاعلية الخاصة.
+        </p>
+
+        <button onclick="alert('أهلاً بك في Gift Studio ❤️')">
+            ابدأ الحكاية
+        </button>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "♥";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 20) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 900);
+    </script>
+
+</body>
+
+</html>
